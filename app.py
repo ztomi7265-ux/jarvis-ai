@@ -55,7 +55,7 @@ def _firebase_get(nodo):
 
 
 def _firebase_set(nodo, datos):
-    requests.put(f"{FIREBASE_DB_URL}/{nodo}.json", json=datos, timeout=10)
+    requests.put(f"{FIREBASE_DB_URL}/{nodo}.json", json=datos, timeout=10).raise_for_status()
 
 
 def _leer_lista(nodo, ruta_local):
@@ -84,7 +84,14 @@ def _guardar_lista(nodo, ruta_local, datos):
 # ---------- CHATS (cada conversación se guarda por separado) ----------
 
 def cargar_chats():
-    return _leer_lista("chats", CHATS_PATH)
+    chats = [c for c in _leer_lista("chats", CHATS_PATH) if c]
+    # Firebase no guarda listas vacías ni valores nulos: reponemos los campos que falten.
+    for c in chats:
+        c.setdefault("titulo", None)
+        c.setdefault("creado", "")
+        c.setdefault("hechos", [])
+        c.setdefault("historial", [])
+    return chats
 
 
 def guardar_chats(chats):
@@ -120,7 +127,12 @@ def titulo_desde_mensaje(mensaje, imagen):
 # ---------- NOTAS (Jarvis las organiza automáticamente al pedírselo) ----------
 
 def cargar_notas():
-    return _leer_lista("notas", NOTAS_PATH)
+    notas = [n for n in _leer_lista("notas", NOTAS_PATH) if n]
+    for n in notas:  # mismo motivo que en cargar_chats
+        n.setdefault("titulo", "Nota")
+        n.setdefault("contenido", "")
+        n.setdefault("creado", "")
+    return notas
 
 
 def guardar_notas(notas):
