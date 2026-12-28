@@ -32,132 +32,220 @@
   </div>
 </div>
 
+<!-- ================= FONDO ================= -->
+<canvas id="particulas" class="particulas"></canvas>
 <div id="stars" class="stars"></div>
 <div class="nebula"></div>
-<div class="grid-floor"></div>
+<svg id="circuitos" class="circuitos" preserveAspectRatio="none"></svg>
+<div class="streaks"><i></i><i></i><i></i><i></i></div>
 <div class="scanlines"></div>
-<div class="sweep"></div>
+<div class="vignette"></div>
 
-<span class="bracket tl"></span>
-<span class="bracket tr"></span>
-<span class="bracket bl"></span>
-<span class="bracket br"></span>
+<div class="hud-app">
 
-<div class="clock-box" id="clockBox" role="button" tabindex="0" title="Ver hora en otras ciudades">
-  <div class="clock-time" id="clockTime">00:00:00</div>
-  <div class="clock-date" id="clockDate">—</div>
-</div>
+  <!-- ===== Cabecera izquierda: identidad del sistema ===== -->
+  <header class="hl mod modulo-logo">
+    <div class="logo-emblema">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" class="em-aro"/>
+        <circle cx="50" cy="50" r="38" class="em-aro2"/>
+        <path d="M50 16 L80 33 L80 67 L50 84 L20 67 L20 33 Z" class="em-escudo"/>
+        <text x="50" y="62" text-anchor="middle" class="em-letra">J</text>
+      </svg>
+    </div>
+    <div class="logo-datos">
+      <div class="logo-nombre">J.A.R.V.I.S OS</div>
+      <div class="logo-ver">VER 2.0 · MÓDULO CENTRAL</div>
+      <div class="clock-box" id="clockBox">
+        <span class="clock-time" id="clockTime">00:00:00</span>
+        <span class="clock-date" id="clockDate">—</span>
+      </div>
+    </div>
+    <div class="logo-botones">
+      <button type="button" id="btnBloquear" class="mini-btn">BLOQUEAR</button>
+      <button type="button" id="btnRecargar" class="mini-btn">RECARGAR</button>
+      <button type="button" id="btnNuevoChatTop" class="mini-btn">NUEVO CHAT</button>
+    </div>
+  </header>
 
-<div id="weatherBox" class="weather-box" style="display:none;">
-  <span class="weather-icon" id="weatherIcon">☀️</span>
-  <div class="weather-info">
-    <span class="weather-temp" id="weatherTemp">--°</span>
-    <span class="weather-lugar" id="weatherLugar">—</span>
-  </div>
-</div>
+  <!-- ===== Cabecera derecha: fecha grande ===== -->
+  <header class="hr date-block">
+    <div class="date-day" id="dateDay">00</div>
+    <div class="date-side">
+      <div class="date-month" id="dateMonth">---</div>
+      <div class="date-weekday" id="dateWeekday">---</div>
+    </div>
+  </header>
 
-<div id="worldClockPanel" class="world-clock-panel" style="display:none;">
-  <span class="world-clock-overline">// HORA MUNDIAL</span>
-  <div class="world-clock-row"><span>Madrid</span><span id="wcMadrid">--:--:--</span></div>
-  <div class="world-clock-row"><span>París</span><span id="wcParis">--:--:--</span></div>
-  <div class="world-clock-row"><span>Londres</span><span id="wcLondres">--:--:--</span></div>
-  <div class="world-clock-row"><span>Washington D.C.</span><span id="wcWashington">--:--:--</span></div>
-  <div class="world-clock-row"><span>Ciudad de México</span><span id="wcCdmx">--:--:--</span></div>
-  <div class="world-clock-row"><span>Buenos Aires</span><span id="wcBuenosAires">--:--:--</span></div>
-</div>
+  <!-- ===== Columna izquierda ===== -->
+  <aside class="cl">
+    <div class="bridge">
+      <span class="bridge-titulo">ACTIVIDAD</span>
+      <div class="bridge-escala">
+        <i>100</i><i>90</i><i>80</i><i>70</i><i>60</i><i>50</i><i>40</i><i>30</i><i>20</i><i>10</i>
+        <div class="bridge-barra"><div class="bridge-relleno"></div></div>
+      </div>
+    </div>
 
-<div class="telemetry-corner telemetry-bl">
-  <p>CHATS <span id="telChats">0</span></p>
-  <p>NOTAS <span id="telNotas">0</span></p>
-  <p>SESIÓN <span id="telSesion">00:00</span></p>
-</div>
+    <div class="cl-cards">
+      <div class="mod">
+        <div class="mod-titulo">ACCESO RÁPIDO</div>
+        <div class="dock">
+          <button id="chatsBtn" class="dock-btn" title="Ver mis chats guardados">
+            <span class="dock-ico">💬</span><span class="dock-txt">CHATS</span><span class="dock-count" id="chatsCount">0</span>
+          </button>
+          <button id="notasBtn" class="dock-btn" title="Ver mis notas">
+            <span class="dock-ico">📝</span><span class="dock-txt">NOTAS</span><span class="dock-count" id="notasCount">0</span>
+          </button>
+          <button id="mapaBtn" class="dock-btn" title="Buscar un lugar en el mapa">
+            <span class="dock-ico">🗺️</span><span class="dock-txt">MAPA</span><span class="dock-count dock-count-vacio"></span>
+          </button>
+        </div>
+      </div>
 
-<div class="telemetry-corner telemetry-br">
-  <p>NÚCLEO <span id="telNucleo">100%</span></p>
-  <p>RED <span id="telRed">ESTABLE</span></p>
-  <p>LATENCIA <span id="telLatencia">--ms</span></p>
+      <div class="mod">
+        <div class="mod-titulo">MEMORIA · CHATS</div>
+        <div class="mod-big"><span id="telChats">0</span><small>CONVERSACIONES</small></div>
+        <div class="chat-bars" id="chatBars"></div>
+        <div class="mod-pie">MENSAJES POR CHAT</div>
+      </div>
+
+      <div class="mod">
+        <div class="mod-titulo">NOTAS RECIENTES</div>
+        <div class="mod-big"><span id="telNotas">0</span><small>GUARDADAS</small></div>
+        <ul class="notas-recientes" id="notasRecientes"><li class="vacio">—</li></ul>
+      </div>
+
+      <div class="mod">
+        <div class="mod-titulo">ENLACE NEURAL</div>
+        <div class="mod-fila"><span>RED</span><b id="telRed">ESTABLE</b></div>
+        <div class="mod-fila"><span>LATENCIA</span><b id="telLatencia">--ms</b></div>
+        <div class="mod-fila"><span>SESIÓN</span><b id="telSesion">00:00</b></div>
+        <svg id="latSpark" class="spark" viewBox="0 0 120 30" preserveAspectRatio="none"><polyline points=""/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Centro: el núcleo ===== -->
+  <main class="cc centro">
+    <div class="hud-core" id="hudCore">
+      <svg class="core-rings" viewBox="0 0 800 800">
+        <defs>
+          <path id="curvaTexto" d="M400,70 A330,330 0 1,1 399.99,70"/>
+          <path id="curvaTextoAbajo" d="M70,400 A330,330 0 0,0 730,400"/>
+        </defs>
+        <circle class="ring-borde" cx="400" cy="400" r="394"/>
+        <g id="ticks"></g>
+        <circle class="ring-activity" cx="400" cy="400" r="380"/>
+        <circle class="ring-segmentos" cx="400" cy="400" r="330"/>
+        <circle class="ring-segmentos-hl" cx="400" cy="400" r="350"/>
+        <g class="etiquetas-anillo">
+          <text dy="4.5"><textPath href="#curvaTexto" startOffset="4%">ESCUCHA</textPath></text>
+          <text dy="4.5"><textPath href="#curvaTexto" startOffset="21%">MEMORIA</textPath></text>
+          <text dy="4.5"><textPath href="#curvaTexto" startOffset="71%">ENLACE</textPath></text>
+          <text dy="4.5"><textPath href="#curvaTexto" startOffset="88%">NÚCLEO</textPath></text>
+          <text dy="4.5"><textPath href="#curvaTextoAbajo" startOffset="42%">INTERNET</textPath></text>
+          <text dy="4.5"><textPath href="#curvaTextoAbajo" startOffset="74%">VOZ</textPath></text>
+        </g>
+        <circle class="ring-fino" cx="400" cy="400" r="296"/>
+        <circle class="ring-engranaje" cx="400" cy="400" r="262"/>
+        <circle class="ring-fino" cx="400" cy="400" r="238"/>
+        <circle class="arco arco-1" cx="400" cy="400" r="214"/>
+        <circle class="arco arco-2" cx="400" cy="400" r="198"/>
+        <circle class="arco arco-3" cx="400" cy="400" r="184"/>
+        <circle class="ring-oscilo" cx="400" cy="400" r="168"/>
+        <g id="particles"></g>
+      </svg>
+
+      <div class="core-nodes">
+        <button type="button" class="core-node" data-accion="nuevo"  style="--a:0deg"   title="Nuevo chat"><span>➕</span></button>
+        <button type="button" class="core-node" data-accion="chats"  style="--a:60deg"  title="Mis chats"><span>💬</span></button>
+        <button type="button" class="core-node" data-accion="notas"  style="--a:120deg" title="Mis notas"><span>📝</span></button>
+        <button type="button" class="core-node" data-accion="mapa"   style="--a:180deg" title="Mapa"><span>🗺️</span></button>
+        <button type="button" class="core-node" data-accion="imagen" style="--a:240deg" title="Adjuntar imagen"><span>📎</span></button>
+        <button type="button" class="core-node" data-accion="web"    style="--a:300deg" title="Buscar en internet (activar/desactivar)"><span>🌐</span></button>
+      </div>
+
+      <div class="core-circle" id="micBtn" role="button" tabindex="0" title="Clic para activar o desactivar el micrófono">
+        <div class="core-fill"></div>
+        <div class="core-label">
+          <span class="core-title">JARVIS</span>
+          <div class="waveform" id="waveform">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="core-sub"><span class="dot" id="statusDot"></span><span id="statusText">EN ESPERA</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="mic-caption"><span class="mic-hint" id="micHint">Toca el círculo para activar el micrófono</span></div>
+  </main>
+
+  <!-- ===== Columna derecha ===== -->
+  <aside class="cr">
+    <div class="mod" id="weatherCard">
+      <div class="mod-titulo">CLIMA</div>
+      <div class="wx-cargando" id="wxCargando">Obteniendo clima…</div>
+      <div class="weather-box" id="weatherBox" style="display:none;">
+        <span class="weather-icon" id="weatherIcon">☀️</span>
+        <div class="weather-info">
+          <span class="weather-temp" id="weatherTemp">--°</span>
+          <span class="weather-lugar" id="weatherLugar">—</span>
+        </div>
+        <span class="wx-desc" id="wxDesc"></span>
+      </div>
+      <div class="wx-grid" id="wxGrid">
+        <div><span>SENSACIÓN</span><b id="wxSens">--</b></div>
+        <div><span>HUMEDAD</span><b id="wxHum">--</b></div>
+        <div><span>VIENTO</span><b id="wxViento">--</b></div>
+        <div><span>HOY</span><b id="wxHoy">--</b></div>
+        <div class="wx-ancho"><span>MAÑANA</span><b id="wxManana">--</b></div>
+      </div>
+    </div>
+
+    <div class="mod" id="worldClockPanel">
+      <div class="mod-titulo">HORA MUNDIAL</div>
+      <div class="world-clock-row"><span>Madrid</span><span id="wcMadrid">--:--:--</span></div>
+      <div class="world-clock-row"><span>París</span><span id="wcParis">--:--:--</span></div>
+      <div class="world-clock-row"><span>Londres</span><span id="wcLondres">--:--:--</span></div>
+      <div class="world-clock-row"><span>Washington D.C.</span><span id="wcWashington">--:--:--</span></div>
+      <div class="world-clock-row"><span>Ciudad de México</span><span id="wcCdmx">--:--:--</span></div>
+      <div class="world-clock-row"><span>Buenos Aires</span><span id="wcBuenosAires">--:--:--</span></div>
+    </div>
+
+    <section class="panel mod">
+      <div class="panel-head">
+        <span id="chatActivoTitulo">NUEVA CONVERSACIÓN</span>
+        <button id="renombrarChatActivoBtn" class="nuevo-chat-mini-btn" title="Renombrar este chat">✎</button>
+        <button id="borrarChatActivoBtn" class="nuevo-chat-mini-btn" title="Borrar este chat">🗑</button>
+        <button id="nuevoChatBtn" class="nuevo-chat-mini-btn" title="Empezar un chat nuevo">＋</button>
+      </div>
+      <div id="log" class="log"></div>
+
+      <form id="composer" class="composer">
+        <label class="toggle">
+          <input type="checkbox" id="webToggle">
+          <span>🌐 Internet</span>
+        </label>
+        <div id="imagePreview" class="image-preview" style="display:none;">
+          <img id="imagePreviewImg" alt="Imagen adjunta">
+          <button type="button" id="removeImageBtn" title="Quitar imagen">✕</button>
+        </div>
+        <div class="input-row">
+          <input type="file" id="imageInput" accept="image/*" style="display:none;">
+          <button type="button" id="attachBtn" class="attach-btn" title="Adjuntar imagen">📎</button>
+          <input id="textInput" type="text" placeholder="Orden para Jarvis…" autocomplete="off">
+          <button type="submit" class="send-btn">➤</button>
+          <button type="button" id="forgetBtn" class="forget-btn" title="Borrar este chat">✕</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+
 </div>
 
 <div class="ticker-bar">
   <div class="ticker-track" id="tickerTrack"></div>
 </div>
-
-<div class="hud-buttons">
-  <button id="chatsBtn" class="hud-toggle" title="Ver mis chats guardados">
-    <span class="hud-ring"></span>
-    <span class="hud-hex"><span class="hud-icon">💬</span></span>
-    <span class="hud-count" id="chatsCount">0</span>
-    <span class="hud-label">CHATS</span>
-  </button>
-
-  <button id="notasBtn" class="hud-toggle" title="Ver mis notas">
-    <span class="hud-ring"></span>
-    <span class="hud-hex"><span class="hud-icon">📝</span></span>
-    <span class="hud-count" id="notasCount">0</span>
-    <span class="hud-label">NOTAS</span>
-  </button>
-
-  <button id="mapaBtn" class="hud-toggle" title="Buscar un lugar en el mapa">
-    <span class="hud-ring"></span>
-    <span class="hud-hex"><span class="hud-icon">🗺️</span></span>
-    <span class="hud-label">MAPA</span>
-  </button>
-</div>
-
-<main class="core-stage">
-
-  <div class="core-circle" id="micBtn" role="button" tabindex="0" title="Clic para activar o desactivar el micrófono">
-    <svg class="core-rings" viewBox="0 0 400 400">
-      <circle class="ring-static"   cx="200" cy="200" r="192"></circle>
-      <circle class="ring-static-2" cx="200" cy="200" r="172"></circle>
-      <circle class="ring-activity" cx="200" cy="200" r="192"></circle>
-      <circle class="ring-oscilo" cx="200" cy="200" r="160"></circle>
-      <g id="ticks"></g>
-      <g id="particles"></g>
-    </svg>
-
-    <div class="core-fill"></div>
-    <div class="core-crosshair"></div>
-
-    <div class="core-label">
-      <span class="core-title">JARVIS</span>
-      <div class="waveform" id="waveform">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <span class="core-sub"><span class="dot" id="statusDot"></span><span id="statusText">EN ESPERA</span></span>
-      <span class="mic-hint" id="micHint">Toca el círculo para activar el micrófono</span>
-    </div>
-  </div>
-
-  <section class="panel">
-    <div class="panel-head">
-      <span id="chatActivoTitulo">NUEVA CONVERSACIÓN</span>
-      <button id="renombrarChatActivoBtn" class="nuevo-chat-mini-btn" title="Renombrar este chat">✎</button>
-      <button id="borrarChatActivoBtn" class="nuevo-chat-mini-btn" title="Borrar este chat">🗑</button>
-      <button id="nuevoChatBtn" class="nuevo-chat-mini-btn" title="Empezar un chat nuevo">＋</button>
-    </div>
-    <div id="log" class="log"></div>
-
-    <form id="composer" class="composer">
-      <label class="toggle">
-        <input type="checkbox" id="webToggle">
-        <span>🌐 Internet</span>
-      </label>
-      <div id="imagePreview" class="image-preview" style="display:none;">
-        <img id="imagePreviewImg" alt="Imagen adjunta">
-        <button type="button" id="removeImageBtn" title="Quitar imagen">✕</button>
-      </div>
-      <div class="input-row">
-        <input type="file" id="imageInput" accept="image/*" style="display:none;">
-        <button type="button" id="attachBtn" class="attach-btn" title="Adjuntar imagen">📎</button>
-        <input id="textInput" type="text" placeholder="Orden para Jarvis…" autocomplete="off">
-        <button type="submit" class="send-btn">➤</button>
-        <button type="button" id="forgetBtn" class="forget-btn" title="Borrar este chat">✕</button>
-      </div>
-    </form>
-  </section>
-
-</main>
 
 <!-- ---------- CHATS GUARDADOS ---------- -->
 <div id="chatsOverlay" class="hud-overlay" style="display:none;">
@@ -259,6 +347,7 @@
 <script src="/static/js/chats.js"></script>
 <script src="/static/js/notas.js"></script>
 <script src="/static/js/mapa.js"></script>
+<script src="/static/js/hud.js"></script>
 <script src="/static/js/dashboard.js"></script>
 </body>
 </html>

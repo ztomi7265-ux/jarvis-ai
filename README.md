@@ -167,6 +167,17 @@ volver a encenderlo otro día, repite solo el **Paso 6** (`python app.py`).
 - Botón **"✕" junto al mensaje**: borra el historial de la conversación
   actual si quieres empezar de cero en ese mismo chat.
 
+## 🛰️ Interfaz HUD
+
+El dashboard ahora es una pantalla de mando: un anillo central con capas giratorias
+(el disco del centro es el botón del micrófono), módulos de datos a los lados
+(chats, notas, enlace neural con latencia real, clima, hora mundial) y el chat
+a la derecha. Los 6 botones redondos alrededor del anillo son accesos rápidos:
+chat nuevo, chats, notas, mapa, adjuntar imagen e internet (se ilumina cuando
+está activado). En el módulo de arriba a la izquierda puedes bloquear (vuelve a
+pedir el PIN), recargar o empezar un chat nuevo. En el celular se muestra solo
+el anillo y el chat.
+
 ## 💬 Chats guardados
 
 Arriba a la derecha hay un botón **"💬 Chats"**. Cada conversación que

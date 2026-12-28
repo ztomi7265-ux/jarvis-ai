@@ -540,6 +540,12 @@ def stream_groq(mensajes, modelo=MODELO_TEXTO, max_tokens=1000):
 
 # ---------- RUTAS ----------
 
+@app.route("/api/ping")
+def ping():
+    """Respuesta mínima para medir la latencia real desde el dashboard."""
+    return jsonify({"ok": True})
+
+
 @app.route("/")
 def index():
     return render_template("index.html")

@@ -621,7 +621,13 @@ function actualizarReloj(){
     const fecha = ahora.toLocaleDateString('es-CR', { weekday:'long', day:'2-digit', month:'short' });
     clockDate.textContent = fecha.toUpperCase();
   }
-  if(worldClockPanel && worldClockPanel.style.display !== 'none'){
+  const dateDay = document.getElementById('dateDay');
+  if(dateDay){
+    dateDay.textContent = String(ahora.getDate()).padStart(2, '0');
+    document.getElementById('dateMonth').textContent = ahora.toLocaleDateString('es-CR', { month:'short' }).replace('.', '').toUpperCase();
+    document.getElementById('dateWeekday').textContent = ahora.toLocaleDateString('es-CR', { weekday:'long' }).toUpperCase();
+  }
+  if(worldClockPanel){
     CIUDADES_MUNDO.forEach(c => {
       const el = document.getElementById(c.id);
       if(!el) return;
@@ -633,20 +639,6 @@ function actualizarReloj(){
 }
 actualizarReloj();
 setInterval(actualizarReloj, 1000);
-
-if(clockBox){
-  clockBox.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const abierto = worldClockPanel.style.display !== 'none';
-    worldClockPanel.style.display = abierto ? 'none' : 'block';
-    if(!abierto) actualizarReloj();
-  });
-  document.addEventListener('click', (e) => {
-    if(worldClockPanel.style.display !== 'none' && !worldClockPanel.contains(e.target) && e.target !== clockBox){
-      worldClockPanel.style.display = 'none';
-    }
-  });
-}
 
 // ---------- Campo de estrellas (decorativo) ----------
 const starsContainer = document.getElementById('stars');
@@ -663,54 +655,6 @@ if(starsContainer){
     s.style.animationDuration = (2 + Math.random() * 4) + 's';
     s.style.animationDelay = (Math.random() * 4) + 's';
     starsContainer.appendChild(s);
-  }
-}
-
-// ---------- Marcas tipo dial alrededor del círculo (decorativo) ----------
-const ticksGroup = document.getElementById('ticks');
-if(ticksGroup){
-  const total = 60;
-  const cx = 200, cy = 200, rIn = 196, rOutMinor = 202, rOutMajor = 208;
-  for(let i = 0; i < total; i++){
-    const mayor = i % 5 === 0;
-    const ang = (i / total) * Math.PI * 2 - Math.PI / 2;
-    const rOut = mayor ? rOutMajor : rOutMinor;
-    const x1 = cx + rIn * Math.cos(ang), y1 = cy + rIn * Math.sin(ang);
-    const x2 = cx + rOut * Math.cos(ang), y2 = cy + rOut * Math.sin(ang);
-    const linea = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    linea.setAttribute('x1', x1); linea.setAttribute('y1', y1);
-    linea.setAttribute('x2', x2); linea.setAttribute('y2', y2);
-    linea.setAttribute('class', 'tick' + (mayor ? ' major' : ''));
-    ticksGroup.appendChild(linea);
-  }
-}
-
-// ---------- Partículas orbitando el círculo (decorativo) ----------
-const particlesGroup = document.getElementById('particles');
-if(particlesGroup){
-  const radios = [198, 178, 158];
-  const colores = ['#8bfff0', '#9b7bff', '#4fe3d0'];
-  for(let i = 0; i < 12; i++){
-    const r = radios[i % radios.length];
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    dot.setAttribute('r', 1.4 + Math.random() * 1.2);
-    dot.setAttribute('class', 'particle');
-    dot.setAttribute('fill', colores[i % colores.length]);
-    dot.style.color = colores[i % colores.length];
-    particlesGroup.appendChild(dot);
-    const duracion = 14 + i * 4;
-    const inicio = performance.now() - Math.random() * 6000;
-    const sentido = i % 2 === 0 ? 1 : -1;
-    const anguloBase = Math.random() * Math.PI * 2;
-    (function animar(){
-      function paso(t){
-        const ang = anguloBase + sentido * ((t - inicio) / (duracion * 1000)) * Math.PI * 2;
-        dot.setAttribute('cx', 200 + r * Math.cos(ang));
-        dot.setAttribute('cy', 200 + r * Math.sin(ang));
-        requestAnimationFrame(paso);
-      }
-      requestAnimationFrame(paso);
-    })();
   }
 }
 
